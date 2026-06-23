@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動画ライブラリ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 検索エリアのスタイリング */
+        .search-area {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .search-select {
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #fff;
+            outline: none;
+            cursor: pointer;
+        }
+        .search-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-select:focus, .search-input:focus {
+            border-color: #3b82f6;
+        }
+
+        /* カード全体がリンクになったため、ホバー時のエフェクトを調整 */
+        a.media-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        a.media-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎬 動画ライブラリ</h1>
+        <nav>
+            <a href="index.html" class="nav-btn">←戻る</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-area">
+             <select id="search-mode" class="search-select" onchange="clearAndSearch()">
+                  <option value="title">タイトル検索</option>
+                  <option value="tag">タグ検索</option>
+             </select>
+             <input type="text" id="search-bar" class="search-input" placeholder="キーワードを入力..." oninput="executeSearch()">
+        </div>
+
+        <!-- メモ　
+         　　　・「media/」は消さずに.mp4まで入れる
+         　　　・「タグ１」と「タグ２」の間は半角開ける
+        ここから
+
+            <a href="media/「実際の動画ファイル名」.mp4" target="_blank" class="media-card" data-genre="「タグ１」 「タグ２」" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/「実際のサムネイル名」.webp" alt="「実際のサムネイル名」.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">「表示されるタイトル」</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">「タグ１」</span>
+                     <span class="video-tag-item">「タグ２」</span>
+                  </div>
+             </div>
+
+            </a>
+        
+        ここまで
+        　　　　 -->
+
+        <div class="media-grid">
+
+            <a href="media/まだ人が残ってる校内でＨしちゃう穂波.mp4" target="_blank" class="media-card" data-genre="プロジェクトセカイ 望月穂波 sedes セックス SEX 性処理 対面立位 中出し" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/まだ人が残ってる校内でＨしちゃう穂波.webp" alt="まだ人が残ってる校内でＨしちゃう穂波.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">まだ人が残ってる校内でＨしちゃう穂波</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">プロジェクトセカイ</span>
+                     <span class="video-tag-item">望月穂波</span>
+                     <span class="video-tag-item">sedes</span>
+                     <span class="video-tag-item">セックス</span>
+                     <span class="video-tag-item">性処理</span>
+                     <span class="video-tag-item">対面立位</span>
+                     <span class="video-tag-item">中出し</span>
+                  </div>
+             </div>
+
+            </a>
+        
+
+            <a href="media/待ち合わせに遅刻して交尾しちゃう穂波.mp4" target="_blank" class="media-card" data-genre="プロジェクトセカイ 望月穂波 sedes セックス SEX 性処理 立ちバック 中出し 乳ワイパー NTR 寝取られ" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/待ち合わせに遅刻して交尾しちゃう穂波.webp" alt="待ち合わせに遅刻して交尾しちゃう穂波.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">待ち合わせに遅刻して交尾しちゃう穂波</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">プロジェクトセカイ</span>
+                     <span class="video-tag-item">望月穂波</span>
+                     <span class="video-tag-item">sedes</span>
+                     <span class="video-tag-item">セックス</span>
+                     <span class="video-tag-item">性処理</span>
+                     <span class="video-tag-item">立ちバック</span>
+                     <span class="video-tag-item">中出し</span>
+                     <span class="video-tag-item">乳ワイパー</span>
+                     <span class="video-tag-item">NTR</span>
+                  </div>
+             </div>
+
+            </a>
+
+
+            <a href="media/原始的な欲望【sixpluswan】.mp4" target="_blank" class="media-card" data-genre="sixpluswan 崩壊スターレイル 乱破(崩壊スターレイル) ロビン(崩壊スターレイル) 三月なのか(崩壊スターレイル) コイカツ BBC 快楽堕ち 悪堕ち" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/a.webp" alt="a.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">原始的な欲望【sixpluswan】</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">sixpluswan</span>
+                     <span class="video-tag-item">崩壊スターレイル</span>
+                     <span class="video-tag-item">乱破(崩壊スターレイル)</span>
+                     <span class="video-tag-item">ロビン(崩壊スターレイル)</span>
+                     <span class="video-tag-item">三月なのか(崩壊スターレイル)</span>
+                     <span class="video-tag-item">コイカツ</span>
+                     <span class="video-tag-item">BBC</span>
+                     <span class="video-tag-item">快楽堕ち</span>
+                     <span class="video-tag-item">悪堕ち</span>
+                  </div>
+             </div>
+
+            </a>
+        
+
+
+            <a href="media/歩離人に堕とされる飛霄.mp4" target="_blank" class="media-card" data-genre="崩壊スターレイル 飛霄(崩壊スターレイル) MMD 快楽堕ち レイプ 肉便器 悪堕ち 妊娠 異種姦" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/b.webp" alt="b.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">歩離人に堕とされる飛霄</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">崩壊スターレイル</span>
+                     <span class="video-tag-item">飛霄(崩壊スターレイル)</span>
+                     <span class="video-tag-item">MMD</span>
+                     <span class="video-tag-item">快楽堕ち</span>
+                     <span class="video-tag-item">レイプ</span>
+                     <span class="video-tag-item">肉便器</span>
+                     <span class="video-tag-item">悪堕ち</span>
+                     <span class="video-tag-item">妊娠</span>
+                     <span class="video-tag-item">異種姦</span>
+
+                  </div>
+             </div>
+
+            </a>
+
+
+            <a href="media/乳欲の館 -HOUSE OF LUST- エッチイベント集.mp4" target="_blank" class="media-card" data-genre="ゲーム 凍えるレタス 逆レイプ 巨乳 爆乳 おっぱい ドット 人外娘/モンスター娘 パイズリ" style="text-decoration: none; color: inherit;">
+    
+             <div class="thumbnail-container">
+                 <img src="media/「c.webp" alt="c.webp">
+             </div>
+    
+             <div class="card-info">
+                    <span class="badge badge-video">動画</span>
+        
+                    <h3 class="video-title">乳欲の館 -HOUSE OF LUST- エッチイベント集</h3>
+        
+                  <div class="card-tags">
+                     <span class="video-tag-item">ゲーム</span>
+                     <span class="video-tag-item">凍えるレタス</span>
+                     <span class="video-tag-item">逆レイプ</span>
+                     <span class="video-tag-item">巨乳</span>
+                     <span class="video-tag-item">爆乳</span>
+                     <span class="video-tag-item">おっぱい</span>
+                     <span class="video-tag-item">ドット</span>
+                     <span class="video-tag-item">人外娘/モンスター娘</span>
+                     <span class="video-tag-item">パイズリ</span>
+                  </div>
+             </div>
+
+            </a>
+        
+        
+    </div></main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
