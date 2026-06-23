@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>書籍ライブラリ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 検索エリアのスタイリング（動画と共通ですが、テーマカラーを緑に調整） */
+        .search-area {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .search-select {
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #fff;
+            outline: none;
+            cursor: pointer;
+        }
+        .search-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-select:focus, .search-input:focus {
+            border-color: #10b981; /* 書籍のテーマカラー（緑） */
+        }
+
+        /* カード全体がリンクになったため、ホバー時のエフェクトを調整 */
+       /* カードの中の画像（サムネイル）のサイズを固定する設定 */
+
+ /* 1. カード全体の形を縦長にする設定 */
+.media-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;     /* 角を少し丸くする */
+        overflow: hidden;        /* はみ出た画像を綺麗にカットする */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        text-decoration: none;   /* リンクの下線を消す */
+        
+        display: flex;           /* カード自体をフレックスボックスにして */
+        flex-direction: column;  /* 中身（画像とタイトル）を縦に並べる */
+        
+        width: 100%;            /* ★カードの横幅を固定（お好みで調整） */
+        height: 100%;           /* ★カードの高さを固定（横幅より大きくして縦長にする！） */
+        
+        transition: transform 0.2s;
+    }
+
+    /* 画像も縦長カードにぴったり合わせる */
+    .media-card img {
+        width: 100%;             /* 横幅はカードの枠いっぱいに広げる */
+        height: 100%;            /* 高さはカードの枠いっぱいに広げる */
+        object-fit: cover;       /* 縦横比を崩さず、縦長の枠に合わせて自動トリミング */
+        display: block;
+    }
+    
+    /* カードの中のタイトルを中央に寄せる */
+    .media-card p {
+        text-align: center;
+        padding: 10px;
+        margin: 0;
+        font-size: 14px;
+        color: #1e293b;
+    }
+    </style>
+</head>
+<body>
+
+    <header style="background-color: #064e3b;">
+        <h1>📚 書籍ライブラリ</h1>
+        <nav>
+            <a href="index.html" class="nav-btn">←戻る</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-area">
+            <select id="search-mode" class="search-select" onchange="clearAndSearch()">
+                <option value="title">タイトル検索</option>
+                <option value="tag">タグ検索</option>
+            </select>
+            <input type="text" id="search-bar" class="search-input" placeholder="キーワードを入力..." oninput="executeSearch()">
+        </div>
+
+        <!--  
+        ここから
+        <a href="media/「タイトル」.pdf" target="_blank" class="media-card" data-genre="「タグ半角空白」" style="text-decoration: none; color: inherit;">
+                
+                <div class="thumbnail-container">
+                    <img src="media/「サムネイル」.webp" alt="「サムネイル」.webp">
+                </div>
+                
+                <div class="card-info">
+                    <span class="badge badge-pdf">書籍</span>
+                    
+                    <h3 class="video-title">「タイトル」.pdf</h3>
+                    
+                    <div class="card-tags">
+                        <span class="video-tag-item">「タグ」</span>
+                        <span class="video-tag-item"></span>
+                        <span class="video-tag-item"></span>
+                        <span class="video-tag-item"></span>
+                        <span class="video-tag-item"></span>
+                    </div>
+                </div>
+            </a>
+            ここまで -->
+
+
+        <div class="media-grid">
+            
+            <a href="media/ニーゴミク 白ビキニ 【ali】.pdf" target="_blank" class="media-card" data-genre="プロジェクトセカイ ニーゴミク 白ビキニ AI画像 ali" style="text-decoration: none; color: inherit;">
+                
+                <div class="thumbnail-container">
+                    <img src="media/ニーゴミク 白ビキニ 【ali】.webp" alt="ニーゴミク 白ビキニ 【ali】.webp">
+                </div>
+                
+                <div class="card-info">
+                    <span class="badge badge-pdf">書籍</span>
+                    
+                    <h3 class="video-title">ニーゴミク 白ビキニ 【ali】.pdf</h3>
+                    
+                    <div class="card-tags">
+                        <span class="video-tag-item">プロジェクトセカイ</span>
+                        <span class="video-tag-item">ニーゴミク</span>
+                        <span class="video-tag-item">白ビキニ</span>
+                        <span class="video-tag-item">AI画像</span>
+                        <span class="video-tag-item">ali</span>
+                    </div>
+                </div>
+
+            </a>
+
+            <a href="media/妹の友達が憧れのGカップギャルコスプレイヤーだった話.pdf" target="_blank" class="media-card" data-genre="同人 る～く にーきゅー ギャル 巨乳 純愛 コスプレ シスター バニー" style="text-decoration: none; color: inherit;">
+                
+                <div class="thumbnail-container">
+                    <img src="media/妹の友達が憧れのGカップギャルコスプレイヤーだった話.webp" alt="妹の友達が憧れのGカップギャルコスプレイヤーだった話.webp">
+                </div>
+                
+                <div class="card-info">
+                    <span class="badge badge-pdf">書籍</span>
+                    
+                    <h3 class="video-title">妹の友達が憧れのGカップギャルコスプレイヤーだった話.pdf</h3>
+                    
+                    <div class="card-tags">
+                        <span class="video-tag-item">同人</span>
+                        <span class="video-tag-item">る～く</span>
+                        <span class="video-tag-item">にーきゅー</span>
+                        <span class="video-tag-item">ギャル</span>
+                        <span class="video-tag-item">巨乳</span>
+                        <span class="video-tag-item">純愛</span>
+                        <span class="video-tag-item">コスプレ</span>
+                        <span class="video-tag-item">シスター</span>
+                        <span class="video-tag-item">バニー</span>
+                        <span class="video-tag-item"></span>
+                    </div>
+                </div>
+
+            </a>
+
+            <a href="media/BBドバイのドスケベ性接待.pdf" target="_blank" class="media-card" data-genre="同人 Fate/Grand Order BBドバイ 陽州庵 巨乳 ローションガーゼ お仕置き" style="text-decoration: none; color: inherit;">
+                
+                <div class="thumbnail-container">
+                    <img src="media/1.webp" alt="1.webp">
+                </div>
+                
+                <div class="card-info">
+                    <span class="badge badge-pdf">書籍</span>
+                    
+                    <h3 class="video-title">BBドバイのドスケベ性接待.pdf</h3>
+                    
+                    <div class="card-tags">
+                        <span class="video-tag-item">同人</span>
+                        <span class="video-tag-item">Fate/Grand Order</span>
+                        <span class="video-tag-item">BBドバイ</span>
+                        <span class="video-tag-item">陽州庵</span>
+                        <span class="video-tag-item">巨乳</span>
+                        <span class="video-tag-item">ローションガーゼ</span>
+                        <span class="video-tag-item">お仕置き</span>
+                    </div>
+                </div>
+
+            </a>
+
+
+        </div>
+        </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

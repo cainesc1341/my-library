@@ -1,0 +1,179 @@
+/* ==========================================
+   1. サイト全体の共通設定
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* サイズ計算を狂わせない設定 */
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: #f8fafc; /* 目に優しい薄いグレー */
+    color: #1e293b; /* 深いグレーの文字色 */
+    line-height: 1.6;
+}
+
+/* ==========================================
+   2. ヘッダーのデザイン
+   ========================================== */
+header {
+    background-color: #1e293b; /* 基本は動画用のダークグレー（書籍側はHTML側で緑に上書き） */
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+/* 「入り口に戻る」などのナビボタン */
+.nav-btn {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   3. グリッド・カード配置（★1列3個の設定）
+   ========================================== */
+main {
+    max-width: 1200px; /* 広がりすぎを防ぐ */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* カードが並ぶ外枠の箱 */
+.media-grid {
+    display: flex;
+    flex-wrap: wrap; /* 横幅が足りない分は下に折り返す */
+    gap: 20px;       /* カード同士のすき間 */
+    padding: 20px;
+}
+
+/* 一つ一つのカード（リンクを兼ねる） */
+a.media-card {
+    /* 隙間(20px)の2箇所分を引き算して、ぴったり3等分(1列3個)にする計算 */
+    width: calc((100% - (20px * 2)) / 3); 
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: transform 0.2s, box-shadow 0.2s; /* 動いたときのアニメーション */
+}
+
+/* カードを触った（ホバーした）とき、少し浮き上がる演出 */
+a.media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* 検索で非表示にするためのクラス */
+.media-card.hide {
+    display: none !important;
+}
+
+/* ==========================================
+   4. カード内部の詳細デザイン
+   ========================================== */
+/* サムネイルを囲う箱 */
+.thumbnail-container {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* 常に16:9の綺麗な比率を保つ */
+    background-color: #000000;
+    overflow: hidden;
+}
+
+/* サムネイル画像自体 */
+.thumbnail-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 画像が歪まないように枠いっぱいにフィットさせる */
+}
+
+/* テキストやタグが入るエリア */
+.card-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* 中身の量に関わらず、カードの高さを揃える */
+}
+
+/* 左上の小さなバッジ */
+.badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.badge-video { background-color: #f63b3b; } /* 動画用（青） */
+.badge-pdf   { background-color: #10b981; } /* 書籍用（緑） */
+
+/* タイトル */
+.video-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+/* 説明文 */
+.card-info p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+    flex-grow: 1; /* テキストが短くても、下のタグエリアを一番下に押し下げる */
+}
+
+/* ==========================================
+   5. 複数タグ表示用デザイン
+   ========================================== */
+.card-tags {
+    display: flex;
+    flex-wrap: wrap; /* タグが増えたら自動で折り返す */
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9; /* 説明文との間に薄い境界線 */
+}
+
+.video-tag-item {
+    font-size: 11px;
+    background-color: #f1f5f9; /* 優しい薄グレー */
+    color: #475569; /* 落ち着いたダークグレー */
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   6. スマホ・タブレット用のレスポンシブ対応
+   ========================================== */
+/* 画面の横幅が768px以下（スマホなど）になったとき */
+@media (max-width: 768px) {
+    .media-grid {
+        padding: 10px;
+    }
+    a.media-card {
+        width: 100%; /* 無理に3列にせず、ドカンと1列で大きく見せる */
+    }
+}

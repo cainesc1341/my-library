@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ライブラリ</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+        /* パスワード入力画面の見た目 */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* 一番手前に表示 */
+            color: white;
+        }
+        .lock-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #333;
+            max-width: 350px;
+            width: 90%;
+        }
+        .lock-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .lock-box button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .lock-box button:hover { background: #2563eb; }
+
+        /* 本編のメニュー画面（最初は非表示にしておく） */
+        #entrance-screen {
+            display: none; /* ★ここがポイント！ */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+       .menu-container {
+            display: flex;
+            flex-direction: column; /* ★横並びから「縦並び」に強制変更 */
+            gap: 20px;              /* ボタンとボタンの間のすき間（お好みで調整） */
+            align-items: center;    /* ボタンを画面の真ん中に集める */
+        }
+        .menu-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            text-decoration: none;
+            color: #1e293b;
+            width: 280px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .menu-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+        .menu-title { font-size: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="lock-box">
+            <span style="font-size: 40px;">🔒</span>
+            <h2 style="margin: 10px 0; font-size: 20px;">秘密のライブラリ</h2>
+            <p style="font-size: 14px; color: #64748b; margin: 0;">パスワードを入力してください</p>
+            <input type="password" id="password-input" placeholder="パスワード...">
+            <button onclick="checkPassword()">入室する</button>
+        </div>
+    </div>
+
+    <div id="entrance-screen">
+        <div class="menu-container">
+            <a href="video.html" class="menu-card">
+                <span class="menu-icon">🎬</span>
+                <span class="menu-title">動画ライブラリ</span>
+            </a>
+            <a href="book.html" class="menu-card">
+                <span class="menu-icon">📚</span>
+                <span class="menu-title">書籍ライブラリ</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 【1】ページを開いた瞬間、すでに鍵が開いているかチェックする
+        window.onload = function() {
+            let isUnlocked = sessionStorage.getItem("myLibraryUnlocked");
+            
+            if (isUnlocked === "true") {
+                // すでに一度クリアしていれば、パスワード画面をスキップしてメニューを出す
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("entrance-screen").style.display = "flex";
+            }
+        };
+
+        function checkPassword() {
+            let userInput = document.getElementById("password-input").value;
+            
+            // ★ここの「open1234」を、自分の好きなパスワードに書き換えてください！
+            let correctPassword = "open12340210Asterkain"; 
+
+            if (userInput === correctPassword) {
+                // パスワードが合っていたら、記憶ポケットに「クリアしたよ！」と保存する
+                sessionStorage.setItem("myLibraryUnlocked", "true");
+
+                // 入力画面を消して、本編メニューを表示する
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("entrance-screen").style.display = "flex";
+            } else {
+                alert("パスワードが違います！");
+            }
+        }
+    </script>
+
+</body>
+</html>
